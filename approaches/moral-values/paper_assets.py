@@ -372,7 +372,7 @@ def table4_worked(worked: pd.DataFrame, values: pd.DataFrame) -> None:
              f"{w.loc[e, 'spurious']:.0f} & {w.loc[e, 'slope']:.2f} & {w.loc[e, 'mae']:.2f}" + r" \\" for e in names]
     write_table("tab4-worked.tex", r"""
 \begin{table}[t]
-\caption{Worked example: how each method fares on the """ + str(n_sig) + r""" significant reference differences between manifestos and news}
+\caption{Manifestos versus news: how each method fares on the """ + str(n_sig) + r""" significant reference differences between manifestos and news}
 \label{tab:worked}
 \centering
 \footnotesize

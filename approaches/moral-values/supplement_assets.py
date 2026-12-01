@@ -371,7 +371,7 @@ def table_systems() -> None:
         rows.append(f"{LABEL[r]} & " + " & ".join(cells) + r" \\")
     head = " & ".join(rf"\multicolumn{{5}}{{c}}{{{s}}}" for s in OTHERS)
     write_table("supp-systems.tex", table(
-        "table*", "Measurement with the other supervised systems: totals, manifesto--news contrasts and "
+        "table*", "Measurement with the other fine-tuned encoders: totals, manifesto--news contrasts and "
                   "language-pair contrasts", "tab:systems", r"@{}l ccccc ccccc ccccc@{}",
         rf" & {head} \\" "\n" r"\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}"
         "\n" r"Method & " + " & ".join(["Ratio", "G.\\ slope", "G.\\ cover", "L.\\ slope", "L.\\ cover"] * 3) + r" \\",
@@ -430,7 +430,7 @@ def table_worked_values() -> None:
         rows.append(f"{v} & " + " & ".join(cells) + r" \\")
     head = ["CC, $t = 0.5$", "CC, $t^*$", "CC, prev.", "PCC, Platt", "ACC, prev.", "SC, prev.", "LLM"]
     write_table("supp-worked-values.tex", table(
-        "table*", "Worked example: manifesto minus news difference for each value (percentage points)",
+        "table*", "Manifesto minus news difference for each value (percentage points)",
         "tab:worked-values", r"@{}lcccccccc@{}",
         "Value & Reference [95\\% CI] & " + " & ".join(head) + r" \\", rows,
         r"Supervised methods: main system, mean of three training runs; LLM: Gemma-2-9B few-shot with the "
@@ -457,7 +457,7 @@ def table_shift() -> None:
             interval(nw_sc.slope, nw_sc.slope_lo, nw_sc.slope_hi), f"{nw_cc.mae:.2f} / {nw_sc.mae:.2f}",
             f"{wn_cc.slope:.2f}", f"{wn_sc.slope:.2f}"]) + r" \\")
     write_table("supp-shift.tex", table(
-        "table*", "Shift tests for every supervised system", "tab:shift", r"@{}l cccc ccc cc@{}",
+        "table*", "Shift tests for every fine-tuned encoder", "tab:shift", r"@{}l cccc ccc cc@{}",
         r" & \multicolumn{4}{c}{(a) One language left out of the fit} & \multicolumn{3}{c}{(b) Fitted on news only} "
         r"& \multicolumn{2}{c}{(c) Within news} \\"
         "\n" r"\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(l){9-10}"

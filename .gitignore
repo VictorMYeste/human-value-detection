@@ -7,3 +7,4 @@ lexicons/
 ._
 **/.*
 shared
+*.code-workspace

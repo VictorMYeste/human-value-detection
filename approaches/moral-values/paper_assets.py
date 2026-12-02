@@ -284,7 +284,7 @@ def classification_table(llm: pd.DataFrame, systems: list[str], filename: str, l
         if s in {"DeBERTa + BERTopic", "DeBERTa + hard gate tuned"} and s != systems[-1]:
             lines.append(r"\addlinespace")
     llm_names = {} if not include_llm else {"Gemma-2-9B few-shot + gate": "Gemma-2-9B, few-shot + gate", "Gemma-2-9B few-shot": "Gemma-2-9B, few-shot",
-                 "Gemma-2-9B QLoRA": "Gemma-2-9B, QLoRA", "LLM ensemble (hard vote)": "LLM union (few-shot + QLoRA)"}
+                 "Gemma-2-9B QLoRA": "Gemma-2-9B, QLoRA", "LLM ensemble (hard vote)": "LLM union (few-shot + gate, QLoRA)"}
     if llm_names:
         lines.append(r"\midrule")
     for s, row_name in llm_names.items():
@@ -297,7 +297,7 @@ def classification_table(llm: pd.DataFrame, systems: list[str], filename: str, l
 \label{""" + label + r"""}
 \centering
 \footnotesize
-\begin{tabular}{@{}lcccccc@{}}
+""" + (r"\setlength{\tabcolsep}{5pt}" + "\n" if include_llm else "") + r"""\begin{tabular}{@{}lcccccc@{}}
 \toprule
  & \multicolumn{4}{c}{Macro-F1 by decision rule} & \multicolumn{2}{c}{Predicted / reference mentions} \\
 \cmidrule(lr){2-5}\cmidrule(l){6-7}
@@ -355,7 +355,7 @@ Method & Pred./ref. & MAE & Cover & Slope [95\% CI] & MAE & Cover & Slope [95\% 
 \midrule
 """ + "\n".join(lines) + r"""
 \bottomrule
-\multicolumn{11}{@{}p{0.98\textwidth}@{}}{\scriptsize Main system: feature ensemble, metrics computed on the mean of three training runs. Bold: methods recommended in Table~\ref{tab:recommendations}. Target: the value of an accurate method. Pred./ref.: estimated over reference value mentions, $^\dagger$ 95\% CI excludes 1. MAE: mean absolute error in percentage points, over the 19 values or the contrasts. Cover: share of values or contrasts (\%) whose error is within sampling noise (paired document bootstrap, $p \geq 0.05$), about 95 for an unbiased method and higher for a noisy one, so it is read with the MAE. Slope: attenuation slope (Section~\ref{sec:attenuation}, 1 = differences keep their size), not shown for per-group estimates (Section~\ref{sec:metrics}). Det.: share (\%) of the 126 language contrasts that are significant in the reference that the method detects (single test; after correction for multiple tests in Table~\ref{S-tab:detection} of the supplement). Macro-F1: Table~\ref{tab:classification}. LLM labels: Table~\ref{S-tab:llm} of the supplement.}
+\multicolumn{11}{@{}p{0.98\textwidth}@{}}{\scriptsize Main system: feature ensemble, metrics computed on the mean of three training runs. Bold: the methods that Table~\ref{tab:recommendations} recommends first for each goal. Target: the value of an accurate method. Pred./ref.: estimated over reference value mentions, $^\dagger$ 95\% CI excludes 1. MAE: mean absolute error in percentage points, over the 19 values or the contrasts. Cover: share of values or contrasts (\%) whose error is within sampling noise (paired document bootstrap, $p \geq 0.05$), about 95 for an unbiased method and higher for a noisy one, so it is read with the MAE. Slope: attenuation slope (Section~\ref{sec:attenuation}, 1 = differences keep their size), not shown for per-group estimates (Section~\ref{sec:metrics}). Det.: share (\%) of the 126 language contrasts that are significant in the reference that the method detects (single test; after correction for multiple tests in Table~\ref{S-tab:detection} of the supplement). Macro-F1: Table~\ref{tab:classification}. LLM labels: Table~\ref{S-tab:llm} of the supplement.}
 \end{tabular*}
 \end{table*}
 """)
@@ -383,7 +383,7 @@ Method & Found & Missed & Rev. & Spur. & Slope & MAE \\
 \midrule
 """ + "\n".join(lines) + r"""
 \bottomrule
-\multicolumn{7}{@{}p{0.96\columnwidth}@{}}{\scriptsize Found: significant with the sign of the reference. Missed: not significant. Rev.: significant with the opposite sign. Spur.: significant where the reference is not (of """ + str(n_other) + r"""). Supervised methods: main system, on the mean of three training runs; LLM: Gemma-2-9B few-shot with the presence gate, single run. Slope: attenuation slope, and MAE: mean absolute error in percentage points, over the 19 differences.}
+\multicolumn{7}{@{}p{0.96\columnwidth}@{}}{\scriptsize Bold: the methods that Table~\ref{M-tab:recommendations} of the article suggests when few documents per group are annotated. Found: significant with the sign of the reference. Missed: not significant. Rev.: significant with the opposite sign. Spur.: significant where the reference is not (of """ + str(n_other) + r"""). Supervised methods: main system, on the mean of three training runs; LLM: Gemma-2-9B few-shot with the presence gate, single run. Slope: attenuation slope, and MAE: mean absolute error in percentage points, over the 19 differences.}
 \end{tabular}
 \end{table}
 """)

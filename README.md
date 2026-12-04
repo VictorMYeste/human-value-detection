@@ -3,12 +3,12 @@
 Code for our work on sentence-level detection of **Schwartz human values** on the ValueEval/ValuesML corpus.  
 This repository contains implementations, experiments, and pre-/post-processing used in two companion papers:
 
-1. **Human Values in a Single Sentence: Moral Presence, Hierarchies, and Transformer Ensembles on the Schwartz Continuum**
+1. **Measuring Human Values in Text With Classifiers: Decision Rules, Bias, and Group Comparisons**
 2. **Do Schwartz Higher-Order Values Help Sentence-Level Human Value Detection? When Hard Gating Hurts**  
 
 Both papers are currently available as arXiv preprints:
 
-- Yeste & Rosso, *Human Values in a Single Sentence: Moral Presence, Hierarchies, and Transformer Ensembles on the Schwartz Continuum*, arXiv:2601.14172
+- Yeste & Rosso, *Measuring Human Values in Text With Classifiers: Decision Rules, Bias, and Group Comparisons*, arXiv:2601.14172. Versions 1 to 4 had the title *Human Values in a Single Sentence: Moral Presence, Hierarchies, and Transformer Ensembles on the Schwartz Continuum*. To reproduce the current version, see [Measurement analysis](#3-measurement-analysis).
 - Yeste & Rosso, *Do Schwartz Higher-Order Values Help Sentence-Level Human Value Detection? When Hard Gating Hurts*, arXiv:2602.00913
 
 If you use this code, models, or results in your research, **please cite at least one of the two papers** (see [Citation](#citation)).
@@ -28,7 +28,7 @@ If you use this code, models, or results in your research, **please cite at leas
 - [Reproducing the papers](#reproducing-the-papers)
   - [Higher-Order values paper](#1-higher-order-values-paper)
   - [Moral presence & ensembles paper](#2-moral-presence--ensembles-paper)
-  - [Measurement analysis (paper in preparation)](#3-measurement-analysis-paper-in-preparation)
+  - [Measurement analysis](#3-measurement-analysis)
 - [Citation](#citation)
 - [License](#license)
 - [Contact](#contact)
@@ -225,9 +225,11 @@ The codebase is shared; different configurations and model names correspond to t
 
 1. Moral presence & ensembles paper
 
-Human Values in a Single Sentence: Moral Presence, Hierarchies, and Transformer Ensembles on the Schwartz Continuum (arXiv:2601.14172)
+Measuring Human Values in Text With Classifiers: Decision Rules, Bias, and Group Comparisons (arXiv:2601.14172)
 
-This paper focuses on:
+This section covers the classification experiments, which versions 1 to 4 of the preprint report in full under the title *Human Values in a Single Sentence: Moral Presence, Hierarchies, and Transformer Ensembles on the Schwartz Continuum*. The analysis in the current version is in [Measurement analysis](#3-measurement-analysis).
+
+The classification experiments focus on:
 - A sentence-level moral presence task (presence = any value yes/no).
 - Direct 19-value detection vs. presence-gated hierarchies.
 - Lightweight signals (LIWC-22, eMFD/MJD, topics, prior-sentence context).
@@ -314,9 +316,9 @@ python3 eval.py \
 
 Please consult the model registry (e.g., in approaches/__init__.py or similar) for the exact names corresponding to the HO models reported in the paper.
 
-### 3. Measurement analysis (paper in preparation)
+### 3. Measurement analysis
 
-This analysis asks how well classifier outputs measure **how often** each value occurs and **how groups differ**, for example manifestos vs. news or one source language vs. another. Every number, table and figure comes from one script. It needs no GPU and no training: it reads the cached per-seed predictions tracked in this repository (`approaches/moral-values/output/`, `approaches/presence/output/`, `approaches/llm_moral-values/output/`, `approaches/ensembles/llm/all/`) and the gold labels.
+This is the analysis reported in *Measuring Human Values in Text With Classifiers: Decision Rules, Bias, and Group Comparisons* (arXiv:2601.14172, version 5). It asks how well classifier outputs measure **how often** each value occurs and **how groups differ**, for example manifestos vs. news or one source language vs. another. Every number, table and figure comes from one script. It needs no GPU and no training: it reads the cached per-seed predictions tracked in this repository (`approaches/moral-values/output/`, `approaches/presence/output/`, `approaches/llm_moral-values/output/`, `approaches/ensembles/llm/all/`) and the gold labels.
 
 1. **Gold labels.** Download the English ValueEval'24 release (see [Data](#data)). Put each split's `labels.tsv` under `data/training-english/`, `data/validation-english/` and `data/test-english/`. Then build the per-value files the analysis reads:
 
@@ -359,11 +361,9 @@ To regenerate the predictions themselves (GPU), see the training and evaluation 
 
 Please cite the relevant paper(s) if you use this repository:
 
--TO BE PUBLISHED IN THE FOLLOWING DAYS-
-
 ```bibtex
 @misc{yeste2026humanvaluessinglesentence,
-      title={Human Values in a Single Sentence: Moral Presence, Hierarchies, and Transformer Ensembles on the Schwartz Continuum}, 
+      title={Measuring Human Values in Text With Classifiers: Decision Rules, Bias, and Group Comparisons}, 
       author={Víctor Yeste and Paolo Rosso},
       year={2026},
       eprint={2601.14172},
